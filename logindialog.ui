@@ -1,0 +1,250 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>LoginDialog</class>
+ <widget class="QDialog" name="LoginDialog">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>460</width>
+    <height>520</height>
+   </rect>
+  </property>
+  <property name="minimumSize">
+   <size>
+    <width>460</width>
+    <height>520</height>
+   </size>
+  </property>
+  <property name="windowTitle">
+   <string>CashControl - Вхід</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">
+QDialog {
+    background-color: #08151D;
+    color: white;
+}
+
+QLabel {
+    color: #EAF2F7;
+    font-family: "Segoe UI";
+}
+
+QLineEdit {
+    background-color: #102630;
+    color: white;
+    border: 1px solid #294653;
+    border-radius: 10px;
+    padding: 10px;
+    font-size: 14px;
+}
+
+QLineEdit:focus {
+    border: 1px solid #20D6A3;
+}
+
+QPushButton {
+    border: none;
+    border-radius: 10px;
+    padding: 11px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+QPushButton#btnLogin {
+    background-color: #20D6A3;
+    color: #07191F;
+}
+
+QPushButton#btnLogin:hover {
+    background-color: #2DE5B0;
+}
+
+QPushButton#btnRegister {
+    background-color: transparent;
+    color: #20D6A3;
+}
+
+QPushButton#btnRegister:hover {
+    color: #6FFFD5;
+}
+
+QLabel#lblError {
+    color: #FF667A;
+    font-size: 12px;
+}
+   </string>
+  </property>
+  <layout class="QVBoxLayout" name="verticalLayout">
+   <property name="leftMargin">
+    <number>48</number>
+   </property>
+   <property name="topMargin">
+    <number>40</number>
+   </property>
+   <property name="rightMargin">
+    <number>48</number>
+   </property>
+   <property name="bottomMargin">
+    <number>40</number>
+   </property>
+   <property name="spacing">
+    <number>14</number>
+   </property>
+
+   <item>
+    <widget class="QLabel" name="lblTitle">
+     <property name="text">
+      <string>CashControl</string>
+     </property>
+     <property name="alignment">
+      <set>Qt::AlignCenter</set>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">font-size: 28px; font-weight: 700; color: #20D6A3;</string>
+     </property>
+    </widget>
+   </item>
+
+   <item>
+    <widget class="QLabel" name="lblSubtitle">
+     <property name="text">
+      <string>Керуйте фінансами легко</string>
+     </property>
+     <property name="alignment">
+      <set>Qt::AlignCenter</set>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">font-size: 13px; color: #8EA5B2;</string>
+     </property>
+    </widget>
+   </item>
+
+   <item>
+    <spacer name="verticalSpacerTop">
+     <property name="orientation">
+      <enum>Qt::Vertical</enum>
+     </property>
+     <property name="sizeHint" stdset="0">
+      <size>
+       <width>20</width>
+       <height>18</height>
+      </size>
+     </property>
+    </spacer>
+   </item>
+
+   <item>
+    <widget class="QLabel" name="lblUsername">
+     <property name="text">
+      <string>Логін</string>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">font-size: 13px; font-weight: 600;</string>
+     </property>
+    </widget>
+   </item>
+
+   <item>
+    <widget class="QLineEdit" name="editUsername">
+     <property name="placeholderText">
+      <string>Введіть логін</string>
+     </property>
+     <property name="minimumHeight">
+      <number>44</number>
+     </property>
+    </widget>
+   </item>
+
+   <item>
+    <widget class="QLabel" name="lblPassword">
+     <property name="text">
+      <string>Пароль</string>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">font-size: 13px; font-weight: 600;</string>
+     </property>
+    </widget>
+   </item>
+
+   <item>
+    <widget class="QLineEdit" name="editPassword">
+     <property name="placeholderText">
+      <string>Введіть пароль</string>
+     </property>
+     <property name="echoMode">
+      <enum>QLineEdit::Password</enum>
+     </property>
+     <property name="minimumHeight">
+      <number>44</number>
+     </property>
+    </widget>
+   </item>
+
+   <item>
+    <widget class="QLabel" name="lblError">
+     <property name="text">
+      <string/>
+     </property>
+     <property name="alignment">
+      <set>Qt::AlignCenter</set>
+     </property>
+    </widget>
+   </item>
+
+   <item>
+    <widget class="QPushButton" name="btnLogin">
+     <property name="text">
+      <string>Увійти</string>
+     </property>
+     <property name="minimumHeight">
+      <number>46</number>
+     </property>
+    </widget>
+   </item>
+
+   <item>
+    <spacer name="verticalSpacerBottom">
+     <property name="orientation">
+      <enum>Qt::Vertical</enum>
+     </property>
+     <property name="sizeHint" stdset="0">
+      <size>
+       <width>20</width>
+       <height>12</height>
+      </size>
+     </property>
+    </spacer>
+   </item>
+
+   <item>
+    <widget class="QLabel" name="lblNoAccount">
+     <property name="text">
+      <string>Ще немає акаунта?</string>
+     </property>
+     <property name="alignment">
+      <set>Qt::AlignCenter</set>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">color: #8EA5B2; font-size: 12px;</string>
+     </property>
+    </widget>
+   </item>
+
+   <item>
+    <widget class="QPushButton" name="btnRegister">
+     <property name="text">
+      <string>Зареєструватися</string>
+     </property>
+     <property name="minimumHeight">
+      <number>36</number>
+     </property>
+    </widget>
+   </item>
+
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

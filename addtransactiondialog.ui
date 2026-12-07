@@ -1,0 +1,402 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>AddTransactionDialog</class>
+ <widget class="QDialog" name="AddTransactionDialog">
+  <property name="windowTitle">
+   <string>Нова операція — CashControl</string>
+  </property>
+  <property name="minimumSize">
+   <size>
+    <width>440</width>
+    <height>580</height>
+   </size>
+  </property>
+  <property name="maximumSize">
+   <size>
+    <width>440</width>
+    <height>580</height>
+   </size>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">
+QDialog {
+    background-color: #F5F7FB;
+    color: #172033;
+    font-family: "Segoe UI";
+    font-size: 10pt;
+}
+QLabel {
+    color: #344054;
+    background: transparent;
+}
+QLabel#lblTitle {
+    color: #172033;
+    font-size: 21pt;
+    font-weight: 700;
+}
+QLabel#lblSubtitle {
+    color: #667085;
+    font-size: 10pt;
+}
+QComboBox, QDoubleSpinBox, QLineEdit, QDateTimeEdit {
+    color: #172033;
+    background-color: #FFFFFF;
+    border: 1px solid #D0D5DD;
+    border-radius: 9px;
+    padding: 9px 11px;
+    min-height: 24px;
+    selection-background-color: #4169E1;
+    selection-color: #FFFFFF;
+}
+QLineEdit {
+    placeholder-text-color: #98A2B3;
+}
+QDoubleSpinBox::up-button, QDoubleSpinBox::down-button {
+    width: 0px;
+    height: 0px;
+    border: none;
+    margin: 0;
+    padding: 0;
+}
+QDoubleSpinBox QLineEdit {
+    color: #172033;
+    background: transparent;
+    border: none;
+    padding: 0 0 0 11px;
+    min-height: 0;
+}
+QComboBox:hover, QDoubleSpinBox:hover,
+QLineEdit:hover, QDateTimeEdit:hover {
+    border: 1px solid #98A2B3;
+}
+QComboBox:focus, QDoubleSpinBox:focus,
+QLineEdit:focus, QDateTimeEdit:focus {
+    border: 1px solid #4169E1;
+}
+
+QComboBox::drop-down, QDateTimeEdit::drop-down {
+    subcontrol-origin: padding;
+    subcontrol-position: center right;
+    width: 32px;
+    border: none;
+    background: transparent;
+}
+QComboBox::down-arrow, QDateTimeEdit::down-arrow {
+    image: url(:/icons/chevron-down.png);
+    width: 12px;
+    height: 12px;
+}
+
+QComboBox QAbstractItemView {
+    color: #172033;
+    background-color: #FFFFFF;
+    border: 1px solid #D0D5DD;
+    border-radius: 9px;
+    padding: 4px;
+    outline: 0;
+    selection-background-color: #E8EEFF;
+    selection-color: #172033;
+}
+QComboBox QAbstractItemView::item {
+    min-height: 34px;
+    padding-left: 8px;
+    border-radius: 6px;
+}
+
+/* Календар */
+QCalendarWidget QWidget {
+    color: #172033;
+    background-color: #FFFFFF;
+}
+QCalendarWidget QToolButton {
+    color: #172033;
+    background: transparent;
+    border: none;
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-weight: 600;
+}
+QCalendarWidget QToolButton:hover {
+    background-color: #EAECF0;
+}
+QCalendarWidget QAbstractItemView:enabled {
+    color: #172033;
+    background-color: #FFFFFF;
+    selection-background-color: #4169E1;
+    selection-color: #FFFFFF;
+    outline: 0;
+}
+QCalendarWidget QAbstractItemView:disabled {
+    color: #98A2B3;
+}
+QPushButton {
+    min-height: 46px;
+    border-radius: 12px;
+    padding: 0 18px;
+    font-size: 10.5pt;
+    font-weight: 600;
+}
+
+QPushButton#btnAdd {
+    color: #FFFFFF;
+    border: none;
+    background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #5A82F0, stop:1 #3B62D9);
+}
+QPushButton#btnAdd:hover {
+    background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #4F76E6, stop:1 #3156C7);
+}
+QPushButton#btnAdd:pressed {
+    background-color: #2546A8;
+    padding-top: 2px;
+}
+QPushButton#btnAdd:focus {
+    border: 2px solid #A9BDF7;
+}
+QPushButton#btnAdd:disabled,
+QPushButton#btnAdd[txType="income"]:disabled,
+QPushButton#btnAdd[txType="expense"]:disabled {
+    color: #98A2B3;
+    background-color: #EAECF0;
+}
+
+QPushButton#btnAdd[txType="income"] {
+    background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #2FC27A, stop:1 #12A05E);
+}
+QPushButton#btnAdd[txType="income"]:hover {
+    background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #27B26E, stop:1 #0E8B51);
+}
+QPushButton#btnAdd[txType="income"]:pressed {
+    background-color: #0B7444;
+}
+
+QPushButton#btnAdd[txType="expense"] {
+    background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #F0605A, stop:1 #D63F39);
+}
+QPushButton#btnAdd[txType="expense"]:hover {
+    background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #E5524C, stop:1 #BF2F2A);
+}
+QPushButton#btnAdd[txType="expense"]:pressed {
+    background-color: #A52622;
+}
+
+QPushButton#btnCancel {
+    color: #475467;
+    background-color: transparent;
+    border: 1px solid #D0D5DD;
+}
+QPushButton#btnCancel:hover {
+    color: #172033;
+    background-color: #EAECF0;
+    border: 1px solid #98A2B3;
+}
+QPushButton#btnCancel:pressed {
+    background-color: #D0D5DD;
+}
+QPushButton#btnCancel:focus {
+    border: 1px solid #4169E1;
+}
+   </string>
+  </property>
+  <layout class="QVBoxLayout" name="mainLayout">
+   <property name="leftMargin">
+    <number>28</number>
+   </property>
+   <property name="topMargin">
+    <number>25</number>
+   </property>
+   <property name="rightMargin">
+    <number>28</number>
+   </property>
+   <property name="bottomMargin">
+    <number>25</number>
+   </property>
+   <property name="spacing">
+    <number>10</number>
+   </property>
+   <item>
+    <widget class="QLabel" name="lblTitle">
+     <property name="text">
+      <string>Нова операція</string>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QLabel" name="lblSubtitle">
+     <property name="text">
+      <string>Заповни дані своєї фінансової операції</string>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <spacer name="headerSpacer">
+     <property name="orientation">
+      <enum>Qt::Orientation::Vertical</enum>
+     </property>
+     <property name="sizeHint" stdset="0">
+      <size>
+       <width>20</width>
+       <height>5</height>
+      </size>
+     </property>
+    </spacer>
+   </item>
+   <item>
+    <widget class="QLabel" name="lblType">
+     <property name="text">
+      <string>Тип операції</string>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QComboBox" name="comboType">
+     <item>
+      <property name="text">
+       <string>Дохід</string>
+      </property>
+     </item>
+     <item>
+      <property name="text">
+       <string>Витрата</string>
+      </property>
+     </item>
+    </widget>
+   </item>
+   <item>
+    <widget class="QLabel" name="lblAmount">
+     <property name="text">
+      <string>Сума, грн</string>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QDoubleSpinBox" name="spinAmount">
+     <property name="decimals">
+      <number>2</number>
+     </property>
+     <property name="minimum">
+      <double>0.010000000000000</double>
+     </property>
+     <property name="maximum">
+      <double>9999999.000000000000000</double>
+     </property>
+     <property name="singleStep">
+      <double>100.000000000000000</double>
+     </property>
+     <property name="prefix">
+      <string/>
+     </property>
+     <property name="suffix">
+      <string> грн</string>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QLabel" name="lblCategory">
+     <property name="text">
+      <string>Категорія</string>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QLineEdit" name="editCategory">
+     <property name="placeholderText">
+      <string>Наприклад: Зарплата, Їжа, Транспорт</string>
+     </property>
+     <property name="maxLength">
+      <number>100</number>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QLabel" name="lblDate">
+     <property name="text">
+      <string>Дата та час</string>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QDateTimeEdit" name="dateEdit">
+     <property name="displayFormat">
+      <string>dd.MM.yyyy HH:mm</string>
+     </property>
+     <property name="calendarPopup">
+      <bool>true</bool>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QLabel" name="lblDescription">
+     <property name="text">
+      <string>Опис (необов'язково)</string>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QLineEdit" name="editDescription">
+     <property name="placeholderText">
+      <string>Короткий коментар до операції</string>
+     </property>
+     <property name="maxLength">
+      <number>250</number>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <spacer name="buttonSpacer">
+     <property name="orientation">
+      <enum>Qt::Orientation::Vertical</enum>
+     </property>
+     <property name="sizeHint" stdset="0">
+      <size>
+       <width>20</width>
+       <height>10</height>
+      </size>
+     </property>
+    </spacer>
+   </item>
+   <item>
+    <layout class="QHBoxLayout" name="buttonLayout" stretch="2,3">
+     <property name="spacing">
+      <number>12</number>
+     </property>
+     <item>
+      <widget class="QPushButton" name="btnCancel">
+       <property name="cursor">
+        <cursorShape>PointingHandCursor</cursorShape>
+       </property>
+       <property name="toolTip">
+        <string>Закрити без збереження (Esc)</string>
+       </property>
+       <property name="text">
+        <string>Скасувати</string>
+       </property>
+       <property name="autoDefault">
+        <bool>false</bool>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="btnAdd">
+       <property name="cursor">
+        <cursorShape>PointingHandCursor</cursorShape>
+       </property>
+       <property name="toolTip">
+        <string>Зберегти операцію (Enter)</string>
+       </property>
+       <property name="text">
+        <string>＋  Додати дохід</string>
+       </property>
+       <property name="default">
+        <bool>true</bool>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+  </layout>
+ </widget>
+ <resources>
+  <include location="resources.qrc"/>
+ </resources>
+ <connections/>
+</ui>

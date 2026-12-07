@@ -1,0 +1,1763 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry"><rect><x>0</x><y>0</y><width>1240</width><height>840</height></rect></property>
+  <property name="minimumSize"><size><width>1020</width><height>680</height></size></property>
+  <property name="windowTitle"><string>CashControl</string></property>
+  <property name="styleSheet"><string notr="true">
+  /* ============ Базові ============ */
+  QMainWindow, QWidget#centralwidget, QStackedWidget, QWidget#pageDashboard,
+  QWidget#pageTransactions, QWidget#pageStatistics, QWidget#pageRecurring, QWidget#pageSettings, QWidget#statContents, QWidget#settingsContents {
+      background-color: #F3F7F5;
+  }
+  QWidget {
+      font-family: "Segoe UI";
+      font-size: 10pt;
+      color: #172033;
+  }
+  QLabel { background: transparent; color: #172033; }
+  QToolTip {
+      color: #FFFFFF; background-color: #172033;
+      border: none; padding: 5px 8px;
+  }
+
+  /* ============ Верхнє меню та панель ============ */
+  QMenuBar {
+      background-color: #FFFFFF;
+      color: #172033;
+      border-bottom: 1px solid #E4E9E6;
+      padding: 3px 6px;
+  }
+  QMenuBar::item { background: transparent; padding: 6px 12px; border-radius: 7px; }
+  QMenuBar::item:selected { background-color: #E3F5EB; color: #0B6B3F; }
+  QMenuBar::item:pressed { background-color: #CDEBDA; }
+  QMenu {
+      background-color: #FFFFFF;
+      color: #172033;
+      border: 1px solid #D9E2DD;
+      border-radius: 10px;
+      padding: 6px;
+  }
+  QMenu::item { padding: 8px 30px 8px 14px; border-radius: 7px; }
+  QMenu::item:selected { background-color: #E3F5EB; color: #0B6B3F; }
+  QMenu::separator { height: 1px; background: #E4E9E6; margin: 5px 8px; }
+
+  QToolBar {
+      background-color: #FFFFFF;
+      border: none;
+      border-bottom: 1px solid #E4E9E6;
+      padding: 2px 10px;
+      spacing: 6px;
+  }
+  QToolBar QToolButton {
+      color: #344054;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 5px 14px;
+      font-weight: 600;
+  }
+  QToolBar QToolButton:hover { background-color: #E3F5EB; color: #0B6B3F; }
+  QToolBar QToolButton:pressed { background-color: #CDEBDA; }
+  QToolBar::separator { width: 1px; background: #E4E9E6; margin: 4px 6px; }
+
+  /* ============ Бічна панель ============ */
+  QFrame#sidebar {
+      background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                                        stop:0 #0B3B2C, stop:1 #0F5A3C);
+      border: none;
+  }
+  QLabel#lblLogo { color: #FFFFFF; font-size: 19pt; font-weight: 800; }
+  QLabel#lblLogoSub { color: #8FD3B0; font-size: 9pt; }
+  QLabel#lblPeriodCaption { color: #8FD3B0; font-size: 8pt; font-weight: 700; }
+
+  QPushButton[nav="true"] {
+      color: #CFE8DC;
+      background-color: transparent;
+      border: none;
+      border-radius: 11px;
+      text-align: left;
+      padding: 12px 18px;
+      font-size: 11pt;
+      font-weight: 600;
+  }
+  QPushButton[nav="true"]:hover { background-color: rgba(255, 255, 255, 30); color: #FFFFFF; }
+  QPushButton[nav="true"]:checked { background-color: #16A765; color: #FFFFFF; }
+
+  QFrame#userCard {
+      background-color: rgba(255, 255, 255, 24);
+      border: none;
+      border-radius: 14px;
+  }
+  QLabel#lblAvatar {
+      background-color: #16A765;
+      color: #FFFFFF;
+      border-radius: 19px;
+      font-weight: 700;
+      font-size: 12pt;
+  }
+  QLabel#lblUserName { color: #FFFFFF; font-weight: 700; }
+  QLabel#lblUserRole { color: #8FD3B0; font-size: 9pt; }
+
+  /* ============ Заголовки сторінок ============ */
+  QLabel[role="title"] { font-size: 22pt; font-weight: 800; color: #0F2A1F; }
+  QLabel[role="subtitle"] { font-size: 10pt; color: #667085; }
+  QLabel[role="cardTitle"] { font-size: 12pt; font-weight: 700; color: #0F2A1F; }
+  QLabel[role="muted"] { color: #667085; }
+
+  /* ============ Картки ============ */
+  QFrame[card="true"] {
+      background-color: #FFFFFF;
+      border: 1px solid #E4EBE7;
+      border-radius: 16px;
+  }
+  QFrame[card="true"] QLabel { background: transparent; }
+
+  QLabel[role="statCaption"] { color: #667085; font-size: 9.5pt; font-weight: 600; }
+  QLabel[role="statValue"]   { color: #0F2A1F; font-size: 17pt; font-weight: 800; }
+
+  /* ============ Баннер балансу ============ */
+  QFrame#balanceCard {
+      border: none;
+      border-radius: 20px;
+      background-color: qlineargradient(x1:0, y1:0, x2:1, y2:1,
+                                        stop:0 #0B7A47, stop:0.55 #12A05E, stop:1 #3DCB8B);
+  }
+  QFrame#balanceCard QLabel { background: transparent; color: #FFFFFF; }
+  QLabel#lblBalanceCaption { color: #D4F5E4; font-size: 11pt; font-weight: 600; }
+  QLabel#lblBalanceValue { font-size: 30pt; font-weight: 800; }
+  QLabel#lblSpendHint { color: #E3F9EC; font-size: 9.5pt; }
+  QProgressBar#spendBar {
+      background-color: rgba(255, 255, 255, 60);
+      border: none;
+      border-radius: 4px;
+      min-height: 8px;
+      max-height: 8px;
+      text-align: center;
+  }
+  QProgressBar#spendBar::chunk { background-color: #FCFFFD; border-radius: 4px; }
+  QFrame#chipIncome, QFrame#chipExpense {
+      background-color: rgba(255, 255, 255, 44);
+      border: none;
+      border-radius: 13px;
+  }
+  QLabel[role="chipCaption"] { color: #E3F9EC; font-size: 9pt; font-weight: 600; }
+  QLabel[role="chipValue"]   { color: #FFFFFF; font-size: 14pt; font-weight: 700; }
+
+  /* ============ Кнопки ============ */
+  QPushButton[accent="true"] {
+      color: #FFFFFF;
+      border: none;
+      border-radius: 11px;
+      padding: 0 20px;
+      min-height: 42px;
+      font-weight: 700;
+      background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                                        stop:0 #1FB872, stop:1 #12A05E);
+  }
+  QPushButton[accent="true"]:hover {
+      background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                                        stop:0 #19A965, stop:1 #0E8B51);
+  }
+  QPushButton[accent="true"]:pressed { background-color: #0B7444; }
+  QPushButton[accent="true"]:disabled { background-color: #E4E7EC; color: #98A2B3; }
+
+  QPushButton[ghost="true"] {
+      color: #344054;
+      background-color: #FFFFFF;
+      border: 1px solid #D0D5DD;
+      border-radius: 11px;
+      padding: 0 18px;
+      min-height: 42px;
+      font-weight: 600;
+  }
+  QPushButton[ghost="true"]:hover { background-color: #F2F7F4; border: 1px solid #98A2B3; }
+  QPushButton[ghost="true"]:pressed { background-color: #E4EBE7; }
+  QPushButton[ghost="true"]:disabled { color: #98A2B3; background-color: #F8FAF9; border: 1px solid #E4E7EC; }
+
+  QPushButton[danger="true"] {
+      color: #D63F39;
+      background-color: #FFFFFF;
+      border: 1px solid #F3C3C0;
+      border-radius: 11px;
+      padding: 0 18px;
+      min-height: 42px;
+      font-weight: 600;
+  }
+  QPushButton[danger="true"]:hover { background-color: #FEF3F2; border: 1px solid #E5524C; }
+  QPushButton[danger="true"]:pressed { background-color: #FDE4E2; }
+  QPushButton[danger="true"]:disabled { color: #98A2B3; background-color: #F8FAF9; border: 1px solid #E4E7EC; }
+
+  QPushButton[link="true"] {
+      color: #0E8B51;
+      background: transparent;
+      border: none;
+      font-weight: 700;
+      padding: 4px 6px;
+  }
+  QPushButton[link="true"]:hover { color: #0B6B3F; text-decoration: underline; }
+  QPushButton#btnSortOrder { padding: 0; font-size: 13pt; font-weight: 700; }
+
+  /* ============ Поля вводу ============ */
+  QLineEdit, QComboBox {
+      color: #172033;
+      background-color: #FFFFFF;
+      border: 1px solid #D0D5DD;
+      border-radius: 10px;
+      padding: 8px 12px;
+      min-height: 24px;
+      selection-background-color: #16A765;
+      selection-color: #FFFFFF;
+  }
+  QLineEdit { placeholder-text-color: #98A2B3; }
+  QLineEdit:hover, QComboBox:hover { border: 1px solid #98A2B3; }
+  QLineEdit:focus, QComboBox:focus { border: 1px solid #16A765; }
+  QComboBox::drop-down {
+      subcontrol-origin: padding;
+      subcontrol-position: center right;
+      border: none;
+      width: 30px;
+      background: transparent;
+  }
+  QComboBox::down-arrow { image: url(:/icons/chevron-down.png); width: 12px; height: 12px; }
+  QComboBox QAbstractItemView {
+      color: #172033;
+      background-color: #FFFFFF;
+      border: 1px solid #D0D5DD;
+      border-radius: 9px;
+      padding: 4px;
+      outline: 0;
+      selection-background-color: #E3F5EB;
+      selection-color: #0B6B3F;
+  }
+  QComboBox QAbstractItemView::item { min-height: 30px; padding-left: 8px; border-radius: 6px; }
+  QCheckBox { color: #344054; spacing: 8px; background: transparent; }
+  QCheckBox::indicator { width: 18px; height: 18px; border: 1px solid #D0D5DD; border-radius: 5px; background-color: #FFFFFF; }
+  QCheckBox::indicator:hover { border: 1px solid #16A765; }
+  QCheckBox::indicator:checked { background-color: #16A765; border: 1px solid #16A765; image: url(:/icons/check.png); }
+
+  /* ============ Таблиці ============ */
+  QTableWidget {
+      background-color: #FFFFFF;
+      alternate-background-color: #F8FBF9;
+      color: #172033;
+      border: none;
+      gridline-color: transparent;
+      selection-background-color: #E3F5EB;
+      selection-color: #0F2A1F;
+      outline: 0;
+  }
+  QTableWidget::item { padding: 0 10px; border: none; }
+  QTableWidget::item:selected { background-color: #E3F5EB; color: #0F2A1F; }
+  QHeaderView { background-color: #FFFFFF; border: none; }
+  QHeaderView::section {
+      background-color: #F3F7F5;
+      color: #667085;
+      border: none;
+      border-bottom: 1px solid #E4EBE7;
+      padding: 10px 10px;
+      font-weight: 700;
+      font-size: 9pt;
+  }
+  QTableCornerButton::section { background-color: #F3F7F5; border: none; }
+
+  /* ============ Скрол-область ============ */
+  QScrollArea { background: transparent; border: none; }
+  QScrollArea > QWidget > QWidget { background: transparent; }
+
+  /* ============ Спливаюче повідомлення (Undo) ============ */
+  QFrame#toast { background-color: #172033; border: none; border-radius: 14px; }
+  QFrame#toast QLabel { color: #FFFFFF; background: transparent; font-weight: 600; }
+  QPushButton#btnToastUndo {
+      color: #6EE0A5; background: transparent; border: none; font-weight: 800; padding: 6px 10px;
+  }
+  QPushButton#btnToastUndo:hover { color: #FFFFFF; }
+
+  /* ============ Інсайти ============ */
+  QLabel[role="insight"] { font-size: 10.5pt; color: #344054; }
+
+  /* ============ Скролбари ============ */
+  QScrollBar:vertical { background: transparent; width: 10px; margin: 2px; }
+  QScrollBar::handle:vertical { background: #C9D6CF; border-radius: 4px; min-height: 30px; }
+  QScrollBar::handle:vertical:hover { background: #A9BDB2; }
+  QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0; }
+  QScrollBar::add-page:vertical, QScrollBar::sub-page:vertical { background: transparent; }
+  QScrollBar:horizontal { background: transparent; height: 10px; margin: 2px; }
+  QScrollBar::handle:horizontal { background: #C9D6CF; border-radius: 4px; min-width: 30px; }
+  QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal { width: 0; }
+  QScrollBar::add-page:horizontal, QScrollBar::sub-page:horizontal { background: transparent; }
+
+  /* ============ Діалоги повідомлень ============ */
+  QMessageBox, QDialog { background-color: #FFFFFF; }
+  QMessageBox QLabel { color: #172033; }
+  QMessageBox QPushButton {
+      color: #344054;
+      background-color: #FFFFFF;
+      border: 1px solid #D0D5DD;
+      border-radius: 9px;
+      padding: 7px 18px;
+      min-width: 84px;
+      font-weight: 600;
+  }
+  QMessageBox QPushButton:hover { background-color: #F2F7F4; }
+  QMessageBox QPushButton:default { color: #FFFFFF; background-color: #12A05E; border: 1px solid #12A05E; }
+  QMessageBox QPushButton:default:hover { background-color: #0E8B51; }
+  </string></property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QHBoxLayout" name="rootLayout" stretch="0,1">
+    <property name="leftMargin"><number>0</number></property>
+    <property name="topMargin"><number>0</number></property>
+    <property name="rightMargin"><number>0</number></property>
+    <property name="bottomMargin"><number>0</number></property>
+    <property name="spacing"><number>0</number></property>
+    <item>
+     <widget class="QFrame" name="sidebar">
+      <property name="minimumSize"><size><width>236</width><height>0</height></size></property>
+      <property name="maximumSize"><size><width>236</width><height>16777215</height></size></property>
+      <property name="frameShape"><enum>QFrame::Shape::NoFrame</enum></property>
+      <layout class="QVBoxLayout" name="sidebarLayout" stretch="0,0,0,0,0,0,0,0,1,0,0,0,0">
+       <property name="leftMargin"><number>16</number></property>
+       <property name="topMargin"><number>24</number></property>
+       <property name="rightMargin"><number>16</number></property>
+       <property name="bottomMargin"><number>18</number></property>
+       <property name="spacing"><number>6</number></property>
+       <item>
+        <widget class="QLabel" name="lblLogo">
+         <property name="text"><string>CashControl</string></property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="lblLogoSub">
+         <property name="text"><string>особистий фінансовий облік</string></property>
+        </widget>
+       </item>
+       <item>
+        <spacer name="logoSpacer">
+         <property name="orientation"><enum>Qt::Orientation::Vertical</enum></property>
+         <property name="sizeType"><enum>QSizePolicy::Policy::Fixed</enum></property>
+         <property name="sizeHint" stdset="0"><size><width>20</width><height>22</height></size></property>
+        </spacer>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btnDashboard">
+         <property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property>
+         <property name="text"><string>Головна</string></property>
+         <property name="nav" stdset="0"><bool>true</bool></property>
+         <property name="checkable"><bool>true</bool></property>
+         <property name="autoExclusive"><bool>true</bool></property>
+         <property name="checked"><bool>true</bool></property>
+         <property name="autoDefault"><bool>false</bool></property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btnTransactions">
+         <property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property>
+         <property name="text"><string>Операції</string></property>
+         <property name="nav" stdset="0"><bool>true</bool></property>
+         <property name="checkable"><bool>true</bool></property>
+         <property name="autoExclusive"><bool>true</bool></property>
+         <property name="autoDefault"><bool>false</bool></property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btnStatistics">
+         <property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property>
+         <property name="text"><string>Статистика</string></property>
+         <property name="nav" stdset="0"><bool>true</bool></property>
+         <property name="checkable"><bool>true</bool></property>
+         <property name="autoExclusive"><bool>true</bool></property>
+         <property name="autoDefault"><bool>false</bool></property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btnRecurring">
+         <property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property>
+         <property name="text"><string>Регулярні платежі</string></property>
+         <property name="nav" stdset="0"><bool>true</bool></property>
+         <property name="checkable"><bool>true</bool></property>
+         <property name="autoExclusive"><bool>true</bool></property>
+         <property name="autoDefault"><bool>false</bool></property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btnSettings">
+         <property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property>
+         <property name="text"><string>Налаштування</string></property>
+         <property name="nav" stdset="0"><bool>true</bool></property>
+         <property name="checkable"><bool>true</bool></property>
+         <property name="autoExclusive"><bool>true</bool></property>
+         <property name="autoDefault"><bool>false</bool></property>
+        </widget>
+       </item>
+       <item>
+        <spacer name="sidebarSpacer">
+         <property name="orientation"><enum>Qt::Orientation::Vertical</enum></property>
+         <property name="sizeHint" stdset="0"><size><width>20</width><height>40</height></size></property>
+        </spacer>
+       </item>
+       <item>
+        <widget class="QLabel" name="lblPeriodCaption">
+         <property name="text"><string>ПЕРІОД</string></property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QComboBox" name="comboPeriod">
+         <item><property name="text"><string>Весь час</string></property></item>
+         <item><property name="text"><string>Цей місяць</string></property></item>
+         <item><property name="text"><string>Минулий місяць</string></property></item>
+         <item><property name="text"><string>Останні 3 місяці</string></property></item>
+         <item><property name="text"><string>Останній рік</string></property></item>
+         <item><property name="text"><string>Свій діапазон…</string></property></item>
+        </widget>
+       </item>
+       <item>
+        <spacer name="periodSpacer">
+         <property name="orientation"><enum>Qt::Orientation::Vertical</enum></property>
+         <property name="sizeType"><enum>QSizePolicy::Policy::Fixed</enum></property>
+         <property name="sizeHint" stdset="0"><size><width>20</width><height>8</height></size></property>
+        </spacer>
+       </item>
+       <item>
+        <widget class="QFrame" name="userCard">
+         <property name="frameShape"><enum>QFrame::Shape::NoFrame</enum></property>
+         <layout class="QHBoxLayout" name="userCardLayout">
+          <property name="leftMargin"><number>12</number></property>
+          <property name="topMargin"><number>10</number></property>
+          <property name="rightMargin"><number>12</number></property>
+          <property name="bottomMargin"><number>10</number></property>
+          <property name="spacing"><number>10</number></property>
+          <item>
+           <widget class="QLabel" name="lblAvatar">
+            <property name="minimumSize"><size><width>38</width><height>38</height></size></property>
+            <property name="maximumSize"><size><width>38</width><height>38</height></size></property>
+            <property name="text"><string>U</string></property>
+            <property name="alignment"><set>Qt::AlignmentFlag::AlignCenter</set></property>
+           </widget>
+          </item>
+          <item>
+           <layout class="QVBoxLayout" name="userTextLayout">
+            <property name="spacing"><number>0</number></property>
+            <item>
+             <widget class="QLabel" name="lblUserName">
+              <property name="text"><string>Користувач</string></property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="lblUserRole">
+              <property name="text"><string>Особистий рахунок</string></property>
+             </widget>
+            </item>
+           </layout>
+          </item>
+         </layout>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+    <item>
+     <widget class="QStackedWidget" name="stackedWidget">
+      <property name="currentIndex"><number>0</number></property>
+      <widget class="QWidget" name="pageDashboard">
+       <layout class="QVBoxLayout" name="dashboardLayout" stretch="0,0,5,4">
+        <property name="leftMargin"><number>28</number></property>
+        <property name="topMargin"><number>20</number></property>
+        <property name="rightMargin"><number>28</number></property>
+        <property name="bottomMargin"><number>18</number></property>
+        <property name="spacing"><number>14</number></property>
+        <item>
+         <layout class="QHBoxLayout" name="lblDashHeader">
+          <property name="spacing"><number>12</number></property>
+          <item>
+           <layout class="QVBoxLayout" name="lblDashHeaderText">
+            <property name="spacing"><number>2</number></property>
+            <item>
+             <widget class="QLabel" name="lblDashTitle">
+              <property name="role" stdset="0"><string notr="true">title</string></property>
+              <property name="text"><string>Головна</string></property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="lblDashSubtitle">
+              <property name="role" stdset="0"><string notr="true">subtitle</string></property>
+              <property name="text"><string>Ваші фінанси в одному місці</string></property>
+             </widget>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <spacer name="lblDashHeaderSpacer">
+            <property name="orientation"><enum>Qt::Orientation::Horizontal</enum></property>
+            <property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property>
+           </spacer>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btnAddTransaction">
+            <property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property>
+            <property name="text"><string>＋  Нова операція</string></property>
+            <property name="accent" stdset="0"><bool>true</bool></property>
+            <property name="toolTip"><string>Додати дохід або витрату (Ctrl+N)</string></property>
+            <property name="minimumSize"><size><width>180</width><height>0</height></size></property>
+            <property name="autoDefault"><bool>false</bool></property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <widget class="QFrame" name="balanceCard">
+          <property name="frameShape"><enum>QFrame::Shape::NoFrame</enum></property>
+          <property name="minimumSize"><size><width>0</width><height>158</height></size></property>
+          <layout class="QHBoxLayout" name="balanceCardLayout" stretch="1,0">
+           <property name="leftMargin"><number>30</number></property>
+           <property name="topMargin"><number>18</number></property>
+           <property name="rightMargin"><number>26</number></property>
+           <property name="bottomMargin"><number>18</number></property>
+           <property name="spacing"><number>30</number></property>
+           <item>
+            <layout class="QVBoxLayout" name="balanceLeftLayout">
+             <property name="spacing"><number>4</number></property>
+             <item>
+              <widget class="QLabel" name="lblBalanceCaption">
+               <property name="text"><string>Загальний баланс</string></property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="lblBalanceValue">
+               <property name="text"><string>0.00 грн</string></property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QProgressBar" name="spendBar">
+               <property name="maximum"><number>100</number></property>
+               <property name="value"><number>0</number></property>
+               <property name="textVisible"><bool>false</bool></property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="lblSpendHint">
+               <property name="text"><string>Ще немає операцій</string></property>
+              </widget>
+             </item>
+            </layout>
+           </item>
+           <item>
+            <layout class="QVBoxLayout" name="chipsLayout">
+             <property name="spacing"><number>10</number></property>
+             <item>
+              <widget class="QFrame" name="chipIncome">
+               <property name="frameShape"><enum>QFrame::Shape::NoFrame</enum></property>
+               <property name="minimumSize"><size><width>230</width><height>0</height></size></property>
+               <layout class="QVBoxLayout" name="chipIncomeLayout">
+                <property name="leftMargin"><number>16</number></property>
+                <property name="topMargin"><number>8</number></property>
+                <property name="rightMargin"><number>16</number></property>
+                <property name="bottomMargin"><number>8</number></property>
+                <property name="spacing"><number>0</number></property>
+                <item>
+                 <widget class="QLabel" name="lblIncomeCaption">
+                  <property name="role" stdset="0"><string notr="true">chipCaption</string></property>
+                  <property name="text"><string>↑  Доходи</string></property>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="QLabel" name="lblIncomeValue">
+                  <property name="role" stdset="0"><string notr="true">chipValue</string></property>
+                  <property name="text"><string>0.00 грн</string></property>
+                 </widget>
+                </item>
+               </layout>
+              </widget>
+             </item>
+             <item>
+              <widget class="QFrame" name="chipExpense">
+               <property name="frameShape"><enum>QFrame::Shape::NoFrame</enum></property>
+               <property name="minimumSize"><size><width>230</width><height>0</height></size></property>
+               <layout class="QVBoxLayout" name="chipExpenseLayout">
+                <property name="leftMargin"><number>16</number></property>
+                <property name="topMargin"><number>8</number></property>
+                <property name="rightMargin"><number>16</number></property>
+                <property name="bottomMargin"><number>8</number></property>
+                <property name="spacing"><number>0</number></property>
+                <item>
+                 <widget class="QLabel" name="lblExpenseCaption">
+                  <property name="role" stdset="0"><string notr="true">chipCaption</string></property>
+                  <property name="text"><string>↓  Витрати</string></property>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="QLabel" name="lblExpenseValue">
+                  <property name="role" stdset="0"><string notr="true">chipValue</string></property>
+                  <property name="text"><string>0.00 грн</string></property>
+                 </widget>
+                </item>
+               </layout>
+              </widget>
+             </item>
+            </layout>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <layout class="QHBoxLayout" name="chartsRow" stretch="5,6">
+          <property name="spacing"><number>18</number></property>
+          <item>
+           <widget class="QFrame" name="cardExpenses">
+            <property name="card" stdset="0"><bool>true</bool></property>
+            <property name="frameShape"><enum>QFrame::Shape::NoFrame</enum></property>
+            <layout class="QVBoxLayout" name="cardExpensesLayout">
+             <property name="leftMargin"><number>22</number></property>
+             <property name="topMargin"><number>18</number></property>
+             <property name="rightMargin"><number>22</number></property>
+             <property name="bottomMargin"><number>18</number></property>
+             <property name="spacing"><number>10</number></property>
+             <item>
+              <widget class="QLabel" name="lblExpChartTitle">
+               <property name="role" stdset="0"><string notr="true">cardTitle</string></property>
+               <property name="text"><string>Витрати за категоріями</string></property>
+              </widget>
+             </item>
+             <item>
+              <widget class="DonutChart" name="donutExpenses">
+               <property name="minimumSize"><size><width>0</width><height>170</height></size></property>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+          </item>
+          <item>
+           <widget class="QFrame" name="cardMonths">
+            <property name="card" stdset="0"><bool>true</bool></property>
+            <property name="frameShape"><enum>QFrame::Shape::NoFrame</enum></property>
+            <layout class="QVBoxLayout" name="cardMonthsLayout">
+             <property name="leftMargin"><number>22</number></property>
+             <property name="topMargin"><number>18</number></property>
+             <property name="rightMargin"><number>22</number></property>
+             <property name="bottomMargin"><number>18</number></property>
+             <property name="spacing"><number>10</number></property>
+             <item>
+              <widget class="QLabel" name="lblMonthChartTitle">
+               <property name="role" stdset="0"><string notr="true">cardTitle</string></property>
+               <property name="text"><string>Доходи та витрати за 6 місяців</string></property>
+              </widget>
+             </item>
+             <item>
+              <widget class="BarChart" name="barMonths">
+               <property name="minimumSize"><size><width>0</width><height>170</height></size></property>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <widget class="QFrame" name="cardRecent">
+          <property name="card" stdset="0"><bool>true</bool></property>
+          <property name="frameShape"><enum>QFrame::Shape::NoFrame</enum></property>
+          <layout class="QVBoxLayout" name="cardRecentLayout">
+           <property name="leftMargin"><number>22</number></property>
+           <property name="topMargin"><number>16</number></property>
+           <property name="rightMargin"><number>22</number></property>
+           <property name="bottomMargin"><number>12</number></property>
+           <property name="spacing"><number>6</number></property>
+           <item>
+            <layout class="QHBoxLayout" name="recentHeader">
+             <item>
+              <widget class="QLabel" name="lblRecentTitle">
+               <property name="role" stdset="0"><string notr="true">cardTitle</string></property>
+               <property name="text"><string>Останні операції</string></property>
+              </widget>
+             </item>
+             <item>
+              <spacer name="recentSpacer">
+               <property name="orientation"><enum>Qt::Orientation::Horizontal</enum></property>
+               <property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property>
+              </spacer>
+             </item>
+             <item>
+              <widget class="QPushButton" name="btnShowAll">
+               <property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property>
+               <property name="text"><string>Усі операції  →</string></property>
+               <property name="link" stdset="0"><bool>true</bool></property>
+               <property name="autoDefault"><bool>false</bool></property>
+              </widget>
+             </item>
+            </layout>
+           </item>
+           <item>
+            <widget class="QTableWidget" name="tableRecent">
+             <property name="frameShape"><enum>QFrame::Shape::NoFrame</enum></property>
+             <property name="editTriggers"><set>QAbstractItemView::EditTrigger::NoEditTriggers</set></property>
+             <property name="alternatingRowColors"><bool>true</bool></property>
+             <property name="selectionMode"><enum>QAbstractItemView::SelectionMode::SingleSelection</enum></property>
+             <property name="selectionBehavior"><enum>QAbstractItemView::SelectionBehavior::SelectRows</enum></property>
+             <property name="showGrid"><bool>false</bool></property>
+             <property name="horizontalScrollBarPolicy"><enum>Qt::ScrollBarPolicy::ScrollBarAlwaysOff</enum></property>
+             <property name="focusPolicy"><enum>Qt::FocusPolicy::NoFocus</enum></property>
+             <property name="wordWrap"><bool>false</bool></property>
+             <attribute name="horizontalHeaderHighlightSections"><bool>false</bool></attribute>
+             <attribute name="verticalHeaderVisible"><bool>false</bool></attribute>
+             <column><property name="text"><string>Дата</string></property></column>
+             <column><property name="text"><string>Тип</string></property></column>
+             <column><property name="text"><string>Категорія</string></property></column>
+             <column><property name="text"><string>Сума</string></property></column>
+             <column><property name="text"><string>Опис</string></property></column>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="pageTransactions">
+       <layout class="QVBoxLayout" name="transactionsLayout" stretch="0,0,1">
+        <property name="leftMargin"><number>28</number></property>
+        <property name="topMargin"><number>24</number></property>
+        <property name="rightMargin"><number>28</number></property>
+        <property name="bottomMargin"><number>22</number></property>
+        <property name="spacing"><number>16</number></property>
+        <item>
+         <layout class="QHBoxLayout" name="lblTransHeader">
+          <property name="spacing"><number>12</number></property>
+          <item>
+           <layout class="QVBoxLayout" name="lblTransHeaderText">
+            <property name="spacing"><number>2</number></property>
+            <item>
+             <widget class="QLabel" name="lblTransTitle">
+              <property name="role" stdset="0"><string notr="true">title</string></property>
+              <property name="text"><string>Операції</string></property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="lblTransSubtitle">
+              <property name="role" stdset="0"><string notr="true">subtitle</string></property>
+              <property name="text"><string>Повна історія доходів і витрат</string></property>
+             </widget>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <spacer name="lblTransHeaderSpacer">
+            <property name="orientation"><enum>Qt::Orientation::Horizontal</enum></property>
+            <property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property>
+           </spacer>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btnEditTransaction">
+            <property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property>
+            <property name="text"><string>Редагувати</string></property>
+            <property name="ghost" stdset="0"><bool>true</bool></property>
+            <property name="toolTip"><string>Редагувати виділену операцію (або двічі клацніть по рядку)</string></property>
+            <property name="minimumSize"><size><width>120</width><height>0</height></size></property>
+            <property name="autoDefault"><bool>false</bool></property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btnDeleteTransaction">
+            <property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property>
+            <property name="text"><string>Видалити</string></property>
+            <property name="danger" stdset="0"><bool>true</bool></property>
+            <property name="toolTip"><string>Видалити виділену операцію</string></property>
+            <property name="minimumSize"><size><width>110</width><height>0</height></size></property>
+            <property name="autoDefault"><bool>false</bool></property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btnAddTransactionPage">
+            <property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property>
+            <property name="text"><string>＋  Додати</string></property>
+            <property name="accent" stdset="0"><bool>true</bool></property>
+            <property name="minimumSize"><size><width>120</width><height>0</height></size></property>
+            <property name="autoDefault"><bool>false</bool></property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <layout class="QHBoxLayout" name="filterRow" stretch="1,0,0,0,0">
+          <property name="spacing"><number>10</number></property>
+          <item>
+           <widget class="QLineEdit" name="editSearch">
+            <property name="placeholderText"><string>Пошук за категорією, місцем або описом…</string></property>
+            <property name="clearButtonEnabled"><bool>true</bool></property>
+            <property name="minimumSize"><size><width>180</width><height>0</height></size></property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QComboBox" name="comboTypeFilter">
+            <property name="minimumSize"><size><width>120</width><height>0</height></size></property>
+            <item><property name="text"><string>Усі типи</string></property></item>
+            <item><property name="text"><string>Доходи</string></property></item>
+            <item><property name="text"><string>Витрати</string></property></item>
+           </widget>
+          </item>
+          <item>
+           <widget class="QComboBox" name="comboCategoryFilter">
+            <property name="minimumSize"><size><width>155</width><height>0</height></size></property>
+            <item><property name="text"><string>Усі категорії</string></property></item>
+           </widget>
+          </item>
+          <item>
+           <widget class="QComboBox" name="comboSortBy">
+            <property name="minimumSize"><size><width>145</width><height>0</height></size></property>
+            <property name="toolTip"><string>Поле для сортування операцій</string></property>
+            <item><property name="text"><string>За датою</string></property></item>
+            <item><property name="text"><string>За сумою</string></property></item>
+            <item><property name="text"><string>За категорією</string></property></item>
+            <item><property name="text"><string>За типом</string></property></item>
+            <item><property name="text"><string>За місцем</string></property></item>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btnSortOrder">
+            <property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property>
+            <property name="text"><string>↓</string></property>
+            <property name="ghost" stdset="0"><bool>true</bool></property>
+            <property name="minimumSize"><size><width>42</width><height>0</height></size></property>
+            <property name="maximumSize"><size><width>42</width><height>16777215</height></size></property>
+            <property name="autoDefault"><bool>false</bool></property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <widget class="QFrame" name="cardTable">
+          <property name="card" stdset="0"><bool>true</bool></property>
+          <property name="frameShape"><enum>QFrame::Shape::NoFrame</enum></property>
+          <layout class="QVBoxLayout" name="cardTableLayout">
+           <property name="leftMargin"><number>6</number></property>
+           <property name="topMargin"><number>6</number></property>
+           <property name="rightMargin"><number>18</number></property>
+           <property name="bottomMargin"><number>12</number></property>
+           <property name="spacing"><number>4</number></property>
+           <item>
+            <widget class="QTableWidget" name="tableTransactions">
+             <property name="frameShape"><enum>QFrame::Shape::NoFrame</enum></property>
+             <property name="editTriggers"><set>QAbstractItemView::EditTrigger::NoEditTriggers</set></property>
+             <property name="alternatingRowColors"><bool>true</bool></property>
+             <property name="selectionMode"><enum>QAbstractItemView::SelectionMode::SingleSelection</enum></property>
+             <property name="selectionBehavior"><enum>QAbstractItemView::SelectionBehavior::SelectRows</enum></property>
+             <property name="showGrid"><bool>false</bool></property>
+             <property name="horizontalScrollBarPolicy"><enum>Qt::ScrollBarPolicy::ScrollBarAlwaysOff</enum></property>
+             <property name="focusPolicy"><enum>Qt::FocusPolicy::NoFocus</enum></property>
+             <property name="wordWrap"><bool>false</bool></property>
+             <attribute name="horizontalHeaderHighlightSections"><bool>false</bool></attribute>
+             <attribute name="verticalHeaderVisible"><bool>false</bool></attribute>
+             <column><property name="text"><string>Дата</string></property></column>
+             <column><property name="text"><string>Тип</string></property></column>
+             <column><property name="text"><string>Категорія</string></property></column>
+             <column><property name="text"><string>Місце</string></property></column>
+             <column><property name="text"><string>Сума</string></property></column>
+             <column><property name="text"><string>Опис</string></property></column>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="lblTransFooter">
+             <property name="role" stdset="0"><string notr="true">muted</string></property>
+             <property name="text"><string>Операцій: 0</string></property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="pageStatistics">
+       <layout class="QVBoxLayout" name="statisticsLayout" stretch="0,1">
+        <property name="leftMargin"><number>28</number></property>
+        <property name="topMargin"><number>24</number></property>
+        <property name="rightMargin"><number>14</number></property>
+        <property name="bottomMargin"><number>12</number></property>
+        <property name="spacing"><number>16</number></property>
+        <item>
+         <layout class="QHBoxLayout" name="lblStatHeader">
+          <property name="spacing"><number>12</number></property>
+          <item>
+           <layout class="QVBoxLayout" name="lblStatHeaderText">
+            <property name="spacing"><number>2</number></property>
+            <item>
+             <widget class="QLabel" name="lblStatTitle">
+              <property name="role" stdset="0"><string notr="true">title</string></property>
+              <property name="text"><string>Статистика</string></property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="lblStatSubtitle">
+              <property name="role" stdset="0"><string notr="true">subtitle</string></property>
+              <property name="text"><string>Куди йдуть гроші та звідки вони приходять</string></property>
+             </widget>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <spacer name="lblStatHeaderSpacer">
+            <property name="orientation"><enum>Qt::Orientation::Horizontal</enum></property>
+            <property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property>
+           </spacer>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <widget class="QScrollArea" name="scrollStats">
+          <property name="frameShape"><enum>QFrame::Shape::NoFrame</enum></property>
+          <property name="widgetResizable"><bool>true</bool></property>
+          <property name="horizontalScrollBarPolicy"><enum>Qt::ScrollBarPolicy::ScrollBarAlwaysOff</enum></property>
+          <widget class="QWidget" name="statContents">
+           <layout class="QVBoxLayout" name="statContentsLayout">
+            <property name="leftMargin"><number>0</number></property>
+            <property name="topMargin"><number>0</number></property>
+            <property name="rightMargin"><number>14</number></property>
+            <property name="bottomMargin"><number>8</number></property>
+            <property name="spacing"><number>16</number></property>
+            <item>
+             <layout class="QHBoxLayout" name="statCardsRow">
+              <property name="spacing"><number>16</number></property>
+              <item>
+               <widget class="QFrame" name="cardStatIncome">
+                <property name="card" stdset="0"><bool>true</bool></property>
+                <property name="frameShape"><enum>QFrame::Shape::NoFrame</enum></property>
+                <layout class="QVBoxLayout" name="cardStatIncomeLayout">
+                 <property name="leftMargin"><number>20</number></property>
+                 <property name="topMargin"><number>16</number></property>
+                 <property name="rightMargin"><number>20</number></property>
+                 <property name="bottomMargin"><number>16</number></property>
+                 <property name="spacing"><number>2</number></property>
+                 <item>
+                  <widget class="QLabel" name="lblCapStatIncome">
+                   <property name="role" stdset="0"><string notr="true">statCaption</string></property>
+                   <property name="text"><string>Доходи</string></property>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QLabel" name="lblStatIncome">
+                   <property name="role" stdset="0"><string notr="true">statValue</string></property>
+                   <property name="text"><string>0.00 грн</string></property>
+                  </widget>
+                 </item>
+                </layout>
+               </widget>
+              </item>
+              <item>
+               <widget class="QFrame" name="cardStatExpense">
+                <property name="card" stdset="0"><bool>true</bool></property>
+                <property name="frameShape"><enum>QFrame::Shape::NoFrame</enum></property>
+                <layout class="QVBoxLayout" name="cardStatExpenseLayout">
+                 <property name="leftMargin"><number>20</number></property>
+                 <property name="topMargin"><number>16</number></property>
+                 <property name="rightMargin"><number>20</number></property>
+                 <property name="bottomMargin"><number>16</number></property>
+                 <property name="spacing"><number>2</number></property>
+                 <item>
+                  <widget class="QLabel" name="lblCapStatExpense">
+                   <property name="role" stdset="0"><string notr="true">statCaption</string></property>
+                   <property name="text"><string>Витрати</string></property>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QLabel" name="lblStatExpense">
+                   <property name="role" stdset="0"><string notr="true">statValue</string></property>
+                   <property name="text"><string>0.00 грн</string></property>
+                  </widget>
+                 </item>
+                </layout>
+               </widget>
+              </item>
+              <item>
+               <widget class="QFrame" name="cardStatBalance">
+                <property name="card" stdset="0"><bool>true</bool></property>
+                <property name="frameShape"><enum>QFrame::Shape::NoFrame</enum></property>
+                <layout class="QVBoxLayout" name="cardStatBalanceLayout">
+                 <property name="leftMargin"><number>20</number></property>
+                 <property name="topMargin"><number>16</number></property>
+                 <property name="rightMargin"><number>20</number></property>
+                 <property name="bottomMargin"><number>16</number></property>
+                 <property name="spacing"><number>2</number></property>
+                 <item>
+                  <widget class="QLabel" name="lblCapStatBalance">
+                   <property name="role" stdset="0"><string notr="true">statCaption</string></property>
+                   <property name="text"><string>Баланс</string></property>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QLabel" name="lblStatBalance">
+                   <property name="role" stdset="0"><string notr="true">statValue</string></property>
+                   <property name="text"><string>0.00 грн</string></property>
+                  </widget>
+                 </item>
+                </layout>
+               </widget>
+              </item>
+              <item>
+               <widget class="QFrame" name="cardStatCount">
+                <property name="card" stdset="0"><bool>true</bool></property>
+                <property name="frameShape"><enum>QFrame::Shape::NoFrame</enum></property>
+                <layout class="QVBoxLayout" name="cardStatCountLayout">
+                 <property name="leftMargin"><number>20</number></property>
+                 <property name="topMargin"><number>16</number></property>
+                 <property name="rightMargin"><number>20</number></property>
+                 <property name="bottomMargin"><number>16</number></property>
+                 <property name="spacing"><number>2</number></property>
+                 <item>
+                  <widget class="QLabel" name="lblCapStatCount">
+                   <property name="role" stdset="0"><string notr="true">statCaption</string></property>
+                   <property name="text"><string>Кількість операцій</string></property>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QLabel" name="lblStatCount">
+                   <property name="role" stdset="0"><string notr="true">statValue</string></property>
+                   <property name="text"><string>0.00 грн</string></property>
+                  </widget>
+                 </item>
+                </layout>
+               </widget>
+              </item>
+             </layout>
+            </item>
+            <item>
+             <layout class="QHBoxLayout" name="insightsRow">
+              <property name="spacing"><number>16</number></property>
+              <item>
+               <widget class="QFrame" name="cardForecast">
+                <property name="card" stdset="0"><bool>true</bool></property>
+                <property name="frameShape"><enum>QFrame::Shape::NoFrame</enum></property>
+                <layout class="QVBoxLayout" name="cardForecastLayout" stretch="0,0,1">
+                 <property name="leftMargin"><number>22</number></property>
+                 <property name="topMargin"><number>18</number></property>
+                 <property name="rightMargin"><number>22</number></property>
+                 <property name="bottomMargin"><number>18</number></property>
+                 <property name="spacing"><number>8</number></property>
+                 <item>
+                  <widget class="QLabel" name="lblForecastTitle">
+                   <property name="role" stdset="0"><string notr="true">cardTitle</string></property>
+                   <property name="text"><string>Прогноз до кінця місяця</string></property>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QLabel" name="lblForecast">
+                   <property name="role" stdset="0"><string notr="true">insight</string></property>
+                   <property name="text"><string></string></property>
+                   <property name="wordWrap"><bool>true</bool></property>
+                  </widget>
+                 </item>
+                 <item>
+                  <spacer name="forecastSpacer">
+                   <property name="orientation"><enum>Qt::Orientation::Vertical</enum></property>
+                   <property name="sizeHint" stdset="0"><size><width>20</width><height>4</height></size></property>
+                  </spacer>
+                 </item>
+                </layout>
+               </widget>
+              </item>
+              <item>
+               <widget class="QFrame" name="cardCompare">
+                <property name="card" stdset="0"><bool>true</bool></property>
+                <property name="frameShape"><enum>QFrame::Shape::NoFrame</enum></property>
+                <layout class="QVBoxLayout" name="cardCompareLayout" stretch="0,0,1">
+                 <property name="leftMargin"><number>22</number></property>
+                 <property name="topMargin"><number>18</number></property>
+                 <property name="rightMargin"><number>22</number></property>
+                 <property name="bottomMargin"><number>18</number></property>
+                 <property name="spacing"><number>8</number></property>
+                 <item>
+                  <widget class="QLabel" name="lblCompareTitle">
+                   <property name="role" stdset="0"><string notr="true">cardTitle</string></property>
+                   <property name="text"><string>Порівняння з минулим місяцем</string></property>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QLabel" name="lblCompare">
+                   <property name="role" stdset="0"><string notr="true">insight</string></property>
+                   <property name="text"><string></string></property>
+                   <property name="wordWrap"><bool>true</bool></property>
+                  </widget>
+                 </item>
+                 <item>
+                  <spacer name="compareSpacer">
+                   <property name="orientation"><enum>Qt::Orientation::Vertical</enum></property>
+                   <property name="sizeHint" stdset="0"><size><width>20</width><height>4</height></size></property>
+                  </spacer>
+                 </item>
+                </layout>
+               </widget>
+              </item>
+             </layout>
+            </item>
+            <item>
+             <layout class="QHBoxLayout" name="statDonutsRow">
+              <property name="spacing"><number>16</number></property>
+              <item>
+               <widget class="QFrame" name="cardStatExpenses">
+                <property name="card" stdset="0"><bool>true</bool></property>
+                <property name="frameShape"><enum>QFrame::Shape::NoFrame</enum></property>
+                <layout class="QVBoxLayout" name="cardStatExpensesLayout">
+                 <property name="leftMargin"><number>22</number></property>
+                 <property name="topMargin"><number>18</number></property>
+                 <property name="rightMargin"><number>22</number></property>
+                 <property name="bottomMargin"><number>18</number></property>
+                 <property name="spacing"><number>10</number></property>
+                 <item>
+                  <widget class="QLabel" name="lblStatExpTitle">
+                   <property name="role" stdset="0"><string notr="true">cardTitle</string></property>
+                   <property name="text"><string>Структура витрат</string></property>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="DonutChart" name="donutStatExpenses">
+                   <property name="minimumSize"><size><width>0</width><height>190</height></size></property>
+                  </widget>
+                 </item>
+                </layout>
+               </widget>
+              </item>
+              <item>
+               <widget class="QFrame" name="cardStatIncome">
+                <property name="card" stdset="0"><bool>true</bool></property>
+                <property name="frameShape"><enum>QFrame::Shape::NoFrame</enum></property>
+                <layout class="QVBoxLayout" name="cardStatIncomeLayout">
+                 <property name="leftMargin"><number>22</number></property>
+                 <property name="topMargin"><number>18</number></property>
+                 <property name="rightMargin"><number>22</number></property>
+                 <property name="bottomMargin"><number>18</number></property>
+                 <property name="spacing"><number>10</number></property>
+                 <item>
+                  <widget class="QLabel" name="lblStatIncTitle">
+                   <property name="role" stdset="0"><string notr="true">cardTitle</string></property>
+                   <property name="text"><string>Структура доходів</string></property>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="DonutChart" name="donutStatIncome">
+                   <property name="minimumSize"><size><width>0</width><height>190</height></size></property>
+                  </widget>
+                 </item>
+                </layout>
+               </widget>
+              </item>
+             </layout>
+            </item>
+            <item>
+             <widget class="QFrame" name="cardYear">
+              <property name="card" stdset="0"><bool>true</bool></property>
+              <property name="frameShape"><enum>QFrame::Shape::NoFrame</enum></property>
+              <layout class="QVBoxLayout" name="cardYearLayout">
+               <property name="leftMargin"><number>22</number></property>
+               <property name="topMargin"><number>18</number></property>
+               <property name="rightMargin"><number>22</number></property>
+               <property name="bottomMargin"><number>18</number></property>
+               <property name="spacing"><number>10</number></property>
+               <item>
+                <widget class="QLabel" name="lblYearTitle">
+                 <property name="role" stdset="0"><string notr="true">cardTitle</string></property>
+                 <property name="text"><string>Динаміка за 12 місяців</string></property>
+                </widget>
+               </item>
+               <item>
+                <widget class="BarChart" name="barYear">
+                 <property name="minimumSize"><size><width>0</width><height>210</height></size></property>
+                </widget>
+               </item>
+              </layout>
+             </widget>
+            </item>
+            <item>
+             <layout class="QHBoxLayout" name="statTablesRow">
+              <property name="spacing"><number>16</number></property>
+              <item>
+               <widget class="QFrame" name="cardTop">
+                <property name="card" stdset="0"><bool>true</bool></property>
+                <property name="frameShape"><enum>QFrame::Shape::NoFrame</enum></property>
+                <layout class="QVBoxLayout" name="cardTopLayout">
+                 <property name="leftMargin"><number>10</number></property>
+                 <property name="topMargin"><number>16</number></property>
+                 <property name="rightMargin"><number>18</number></property>
+                 <property name="bottomMargin"><number>12</number></property>
+                 <property name="spacing"><number>6</number></property>
+                 <item>
+                  <widget class="QLabel" name="lblTopTitle">
+                   <property name="role" stdset="0"><string notr="true">cardTitle</string></property>
+                   <property name="text"><string>Топ-5 найбільших витрат</string></property>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QTableWidget" name="tableTop">
+                   <property name="frameShape"><enum>QFrame::Shape::NoFrame</enum></property>
+                   <property name="editTriggers"><set>QAbstractItemView::EditTrigger::NoEditTriggers</set></property>
+                   <property name="alternatingRowColors"><bool>true</bool></property>
+                   <property name="selectionMode"><enum>QAbstractItemView::SelectionMode::SingleSelection</enum></property>
+                   <property name="selectionBehavior"><enum>QAbstractItemView::SelectionBehavior::SelectRows</enum></property>
+                   <property name="showGrid"><bool>false</bool></property>
+                   <property name="horizontalScrollBarPolicy"><enum>Qt::ScrollBarPolicy::ScrollBarAlwaysOff</enum></property>
+                   <property name="focusPolicy"><enum>Qt::FocusPolicy::NoFocus</enum></property>
+                   <property name="wordWrap"><bool>false</bool></property>
+                   <attribute name="horizontalHeaderHighlightSections"><bool>false</bool></attribute>
+                   <attribute name="verticalHeaderVisible"><bool>false</bool></attribute>
+                   <column><property name="text"><string>Дата</string></property></column>
+                   <column><property name="text"><string>Категорія</string></property></column>
+                   <column><property name="text"><string>Місце / опис</string></property></column>
+                   <column><property name="text"><string>Сума</string></property></column>
+                  </widget>
+                 </item>
+                </layout>
+               </widget>
+              </item>
+              <item>
+               <widget class="QFrame" name="cardAvg">
+                <property name="card" stdset="0"><bool>true</bool></property>
+                <property name="frameShape"><enum>QFrame::Shape::NoFrame</enum></property>
+                <layout class="QVBoxLayout" name="cardAvgLayout">
+                 <property name="leftMargin"><number>10</number></property>
+                 <property name="topMargin"><number>16</number></property>
+                 <property name="rightMargin"><number>18</number></property>
+                 <property name="bottomMargin"><number>12</number></property>
+                 <property name="spacing"><number>6</number></property>
+                 <item>
+                  <widget class="QLabel" name="lblAvgTitle">
+                   <property name="role" stdset="0"><string notr="true">cardTitle</string></property>
+                   <property name="text"><string>Середній чек за категоріями</string></property>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QTableWidget" name="tableAvg">
+                   <property name="frameShape"><enum>QFrame::Shape::NoFrame</enum></property>
+                   <property name="editTriggers"><set>QAbstractItemView::EditTrigger::NoEditTriggers</set></property>
+                   <property name="alternatingRowColors"><bool>true</bool></property>
+                   <property name="selectionMode"><enum>QAbstractItemView::SelectionMode::SingleSelection</enum></property>
+                   <property name="selectionBehavior"><enum>QAbstractItemView::SelectionBehavior::SelectRows</enum></property>
+                   <property name="showGrid"><bool>false</bool></property>
+                   <property name="horizontalScrollBarPolicy"><enum>Qt::ScrollBarPolicy::ScrollBarAlwaysOff</enum></property>
+                   <property name="focusPolicy"><enum>Qt::FocusPolicy::NoFocus</enum></property>
+                   <property name="wordWrap"><bool>false</bool></property>
+                   <attribute name="horizontalHeaderHighlightSections"><bool>false</bool></attribute>
+                   <attribute name="verticalHeaderVisible"><bool>false</bool></attribute>
+                   <column><property name="text"><string>Категорія</string></property></column>
+                   <column><property name="text"><string>Операцій</string></property></column>
+                   <column><property name="text"><string>Середній чек</string></property></column>
+                   <column><property name="text"><string>Усього</string></property></column>
+                  </widget>
+                 </item>
+                </layout>
+               </widget>
+              </item>
+             </layout>
+            </item>
+           </layout>
+          </widget>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="pageRecurring">
+       <layout class="QVBoxLayout" name="recurringLayout" stretch="0,0,1">
+        <property name="leftMargin"><number>28</number></property>
+        <property name="topMargin"><number>24</number></property>
+        <property name="rightMargin"><number>28</number></property>
+        <property name="bottomMargin"><number>22</number></property>
+        <property name="spacing"><number>16</number></property>
+        <item>
+         <layout class="QHBoxLayout" name="lblRecHeader">
+          <property name="spacing"><number>12</number></property>
+          <item>
+           <layout class="QVBoxLayout" name="lblRecHeaderText">
+            <property name="spacing"><number>2</number></property>
+            <item>
+             <widget class="QLabel" name="lblRecTitle">
+              <property name="role" stdset="0"><string notr="true">title</string></property>
+              <property name="text"><string>Регулярні платежі</string></property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="lblRecSubtitle">
+              <property name="role" stdset="0"><string notr="true">subtitle</string></property>
+              <property name="text"><string>Підписки, оренда, стипендія — додаються самі щомісяця</string></property>
+             </widget>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <spacer name="lblRecHeaderSpacer">
+            <property name="orientation"><enum>Qt::Orientation::Horizontal</enum></property>
+            <property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property>
+           </spacer>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btnAddRecurring">
+            <property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property>
+            <property name="text"><string>＋  Новий платіж</string></property>
+            <property name="accent" stdset="0"><bool>true</bool></property>
+            <property name="minimumSize"><size><width>180</width><height>0</height></size></property>
+            <property name="autoDefault"><bool>false</bool></property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <layout class="QHBoxLayout" name="recurringActionsRow">
+          <property name="spacing"><number>10</number></property>
+          <item>
+           <spacer name="recurringActionsSpacer">
+            <property name="orientation"><enum>Qt::Orientation::Horizontal</enum></property>
+            <property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property>
+           </spacer>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btnEditRecurring">
+            <property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property>
+            <property name="text"><string>Редагувати</string></property>
+            <property name="ghost" stdset="0"><bool>true</bool></property>
+            <property name="minimumSize"><size><width>130</width><height>0</height></size></property>
+            <property name="autoDefault"><bool>false</bool></property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btnDeleteRecurring">
+            <property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property>
+            <property name="text"><string>Видалити</string></property>
+            <property name="danger" stdset="0"><bool>true</bool></property>
+            <property name="minimumSize"><size><width>120</width><height>0</height></size></property>
+            <property name="autoDefault"><bool>false</bool></property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <widget class="QFrame" name="cardRecurringTable">
+          <property name="card" stdset="0"><bool>true</bool></property>
+          <property name="frameShape"><enum>QFrame::Shape::NoFrame</enum></property>
+          <layout class="QVBoxLayout" name="cardRecurringTableLayout">
+           <property name="leftMargin"><number>6</number></property>
+           <property name="topMargin"><number>6</number></property>
+           <property name="rightMargin"><number>18</number></property>
+           <property name="bottomMargin"><number>12</number></property>
+           <property name="spacing"><number>4</number></property>
+           <item>
+            <widget class="QTableWidget" name="tableRecurring">
+             <property name="frameShape"><enum>QFrame::Shape::NoFrame</enum></property>
+             <property name="editTriggers"><set>QAbstractItemView::EditTrigger::NoEditTriggers</set></property>
+             <property name="alternatingRowColors"><bool>true</bool></property>
+             <property name="selectionMode"><enum>QAbstractItemView::SelectionMode::SingleSelection</enum></property>
+             <property name="selectionBehavior"><enum>QAbstractItemView::SelectionBehavior::SelectRows</enum></property>
+             <property name="showGrid"><bool>false</bool></property>
+             <property name="horizontalScrollBarPolicy"><enum>Qt::ScrollBarPolicy::ScrollBarAlwaysOff</enum></property>
+             <property name="focusPolicy"><enum>Qt::FocusPolicy::NoFocus</enum></property>
+             <property name="wordWrap"><bool>false</bool></property>
+             <attribute name="horizontalHeaderHighlightSections"><bool>false</bool></attribute>
+             <attribute name="verticalHeaderVisible"><bool>false</bool></attribute>
+             <column><property name="text"><string>День</string></property></column>
+             <column><property name="text"><string>Тип</string></property></column>
+             <column><property name="text"><string>Категорія</string></property></column>
+             <column><property name="text"><string>Сума</string></property></column>
+             <column><property name="text"><string>Опис</string></property></column>
+             <column><property name="text"><string>Діє з</string></property></column>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="lblRecurringFooter">
+             <property name="role" stdset="0"><string notr="true">muted</string></property>
+             <property name="text"><string>Регулярних платежів ще немає</string></property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="pageSettings">
+       <layout class="QVBoxLayout" name="settingsLayout" stretch="0,1">
+        <property name="leftMargin"><number>28</number></property>
+        <property name="topMargin"><number>24</number></property>
+        <property name="rightMargin"><number>14</number></property>
+        <property name="bottomMargin"><number>12</number></property>
+        <property name="spacing"><number>16</number></property>
+        <item>
+         <layout class="QHBoxLayout" name="lblSettingsHeader">
+          <property name="spacing"><number>12</number></property>
+          <item>
+           <layout class="QVBoxLayout" name="lblSettingsHeaderText">
+            <property name="spacing"><number>2</number></property>
+            <item>
+             <widget class="QLabel" name="lblSettingsTitle">
+              <property name="role" stdset="0"><string notr="true">title</string></property>
+              <property name="text"><string>Налаштування</string></property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="lblSettingsSubtitle">
+              <property name="role" stdset="0"><string notr="true">subtitle</string></property>
+              <property name="text"><string>Вигляд, інтеграції та експорт даних</string></property>
+             </widget>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <spacer name="lblSettingsHeaderSpacer">
+            <property name="orientation"><enum>Qt::Orientation::Horizontal</enum></property>
+            <property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property>
+           </spacer>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <widget class="QScrollArea" name="scrollSettings">
+          <property name="frameShape"><enum>QFrame::Shape::NoFrame</enum></property>
+          <property name="widgetResizable"><bool>true</bool></property>
+          <property name="horizontalScrollBarPolicy"><enum>Qt::ScrollBarPolicy::ScrollBarAlwaysOff</enum></property>
+          <widget class="QWidget" name="settingsContents">
+           <layout class="QVBoxLayout" name="settingsContentsLayout">
+            <property name="leftMargin"><number>0</number></property>
+            <property name="topMargin"><number>0</number></property>
+            <property name="rightMargin"><number>14</number></property>
+            <property name="bottomMargin"><number>8</number></property>
+            <property name="spacing"><number>14</number></property>
+            <item>
+             <widget class="QFrame" name="cardAppearance">
+              <property name="card" stdset="0"><bool>true</bool></property>
+              <property name="frameShape"><enum>QFrame::Shape::NoFrame</enum></property>
+              <layout class="QVBoxLayout" name="cardAppearanceLayout">
+               <property name="leftMargin"><number>24</number></property>
+               <property name="topMargin"><number>20</number></property>
+               <property name="rightMargin"><number>24</number></property>
+               <property name="bottomMargin"><number>20</number></property>
+               <property name="spacing"><number>12</number></property>
+               <item>
+                <widget class="QLabel" name="lblAppearanceTitle">
+                 <property name="role" stdset="0"><string notr="true">cardTitle</string></property>
+                 <property name="text"><string>Вигляд</string></property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLabel" name="lblAppearanceText">
+                 <property name="role" stdset="0"><string notr="true">muted</string></property>
+                 <property name="text"><string>Темна тема зменшує навантаження на очі ввечері. Вибір запам'ятовується.</string></property>
+                 <property name="wordWrap"><bool>true</bool></property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QCheckBox" name="chkDarkTheme">
+                 <property name="text"><string>Темна тема</string></property>
+                 <property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLabel" name="lblHotkeyHint">
+                 <property name="role" stdset="0"><string notr="true">muted</string></property>
+                 <property name="text"><string>Швидке додавання операції: Ctrl+N у програмі.</string></property>
+                 <property name="wordWrap"><bool>true</bool></property>
+                </widget>
+               </item>
+              </layout>
+             </widget>
+            </item>
+            <item>
+             <widget class="QFrame" name="cardMono">
+              <property name="card" stdset="0"><bool>true</bool></property>
+              <property name="frameShape"><enum>QFrame::Shape::NoFrame</enum></property>
+              <layout class="QVBoxLayout" name="cardMonoLayout">
+               <property name="leftMargin"><number>24</number></property>
+               <property name="topMargin"><number>20</number></property>
+               <property name="rightMargin"><number>24</number></property>
+               <property name="bottomMargin"><number>20</number></property>
+               <property name="spacing"><number>12</number></property>
+               <item>
+                <widget class="QLabel" name="lblMonoTitle">
+                 <property name="role" stdset="0"><string notr="true">cardTitle</string></property>
+                 <property name="text"><string>Інтеграція з monobank</string></property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLabel" name="lblMonoText">
+                 <property name="role" stdset="0"><string notr="true">muted</string></property>
+                 <property name="text"><string>Токен можна отримати на api.monobank.ua. Після збереження натисніть «Імпорт з monobank», оберіть картку й період — операції з назвами магазинів та категоріями підтягнуться самі. Токен зберігається лише на цьому комп'ютері.</string></property>
+                 <property name="wordWrap"><bool>true</bool></property>
+                </widget>
+               </item>
+               <item>
+                <layout class="QHBoxLayout" name="tokenRow">
+                 <property name="spacing"><number>12</number></property>
+                 <item>
+                  <widget class="QLineEdit" name="editMonoToken">
+                   <property name="placeholderText"><string>Вставте X-Token з api.monobank.ua</string></property>
+                   <property name="echoMode"><enum>QLineEdit::EchoMode::Password</enum></property>
+                   <property name="clearButtonEnabled"><bool>true</bool></property>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QCheckBox" name="chkShowToken">
+                   <property name="text"><string>Показати</string></property>
+                   <property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property>
+                  </widget>
+                 </item>
+                </layout>
+               </item>
+               <item>
+                <layout class="QHBoxLayout" name="monoButtonsRow">
+                 <property name="spacing"><number>10</number></property>
+                 <item>
+                  <widget class="QPushButton" name="btnSaveToken">
+                   <property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property>
+                   <property name="text"><string>Зберегти ключ</string></property>
+                   <property name="accent" stdset="0"><bool>true</bool></property>
+                   <property name="minimumSize"><size><width>170</width><height>0</height></size></property>
+                   <property name="autoDefault"><bool>false</bool></property>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QPushButton" name="btnImportMonobank">
+                   <property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property>
+                   <property name="text"><string>Імпорт з monobank</string></property>
+                   <property name="ghost" stdset="0"><bool>true</bool></property>
+                   <property name="toolTip"><string>Буде доступно найближчим часом</string></property>
+                   <property name="minimumSize"><size><width>200</width><height>0</height></size></property>
+                   <property name="autoDefault"><bool>false</bool></property>
+                  </widget>
+                 </item>
+                 <item>
+                  <spacer name="monoButtonsSpacer">
+                   <property name="orientation"><enum>Qt::Orientation::Horizontal</enum></property>
+                   <property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property>
+                  </spacer>
+                 </item>
+                </layout>
+               </item>
+               <item>
+                <widget class="QLabel" name="lblMonoStatus">
+                 <property name="role" stdset="0"><string notr="true">muted</string></property>
+                 <property name="text"><string>Ключ не вказано</string></property>
+                </widget>
+               </item>
+              </layout>
+             </widget>
+            </item>
+            <item>
+             <widget class="QFrame" name="cardImport">
+              <property name="card" stdset="0"><bool>true</bool></property>
+              <property name="frameShape"><enum>QFrame::Shape::NoFrame</enum></property>
+              <layout class="QVBoxLayout" name="cardImportLayout">
+               <property name="leftMargin"><number>24</number></property>
+               <property name="topMargin"><number>20</number></property>
+               <property name="rightMargin"><number>24</number></property>
+               <property name="bottomMargin"><number>20</number></property>
+               <property name="spacing"><number>12</number></property>
+               <item>
+                <widget class="QLabel" name="lblImportTitle">
+                 <property name="role" stdset="0"><string notr="true">cardTitle</string></property>
+                 <property name="text"><string>Імпорт операцій</string></property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLabel" name="lblImportText">
+                 <property name="role" stdset="0"><string notr="true">muted</string></property>
+                 <property name="text"><string>Завантажте операції з файлу Excel (.xlsx) або CSV: власну виписку CashControl, будь-яку таблицю з колонками «Дата» і «Сума» або виписку з monobank. Операції, які вже є в програмі, пропускаються, тож файл можна безпечно імпортувати повторно.</string></property>
+                 <property name="wordWrap"><bool>true</bool></property>
+                </widget>
+               </item>
+               <item>
+                <layout class="QHBoxLayout" name="importButtonsRow">
+                 <item>
+                  <widget class="QPushButton" name="btnImportFile">
+                   <property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property>
+                   <property name="text"><string>Імпортувати з Excel / CSV</string></property>
+                   <property name="accent" stdset="0"><bool>true</bool></property>
+                   <property name="minimumSize"><size><width>250</width><height>0</height></size></property>
+                   <property name="autoDefault"><bool>false</bool></property>
+                  </widget>
+                 </item>
+                 <item>
+                  <spacer name="importButtonsSpacer">
+                   <property name="orientation"><enum>Qt::Orientation::Horizontal</enum></property>
+                   <property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property>
+                  </spacer>
+                 </item>
+                </layout>
+               </item>
+              </layout>
+             </widget>
+            </item>
+            <item>
+             <widget class="QFrame" name="cardExport">
+              <property name="card" stdset="0"><bool>true</bool></property>
+              <property name="frameShape"><enum>QFrame::Shape::NoFrame</enum></property>
+              <layout class="QVBoxLayout" name="cardExportLayout">
+               <property name="leftMargin"><number>24</number></property>
+               <property name="topMargin"><number>20</number></property>
+               <property name="rightMargin"><number>24</number></property>
+               <property name="bottomMargin"><number>20</number></property>
+               <property name="spacing"><number>12</number></property>
+               <item>
+                <widget class="QLabel" name="lblExportTitle">
+                 <property name="role" stdset="0"><string notr="true">cardTitle</string></property>
+                 <property name="text"><string>Експорт виписки</string></property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLabel" name="lblExportText">
+                 <property name="role" stdset="0"><string notr="true">muted</string></property>
+                 <property name="text"><string>Збережіть усі операції у файл Excel (.xlsx): із форматуванням, фільтром і підсумками доходів, витрат та балансу.</string></property>
+                 <property name="wordWrap"><bool>true</bool></property>
+                </widget>
+               </item>
+               <item>
+                <layout class="QHBoxLayout" name="exportButtonsRow">
+                 <item>
+                  <widget class="QPushButton" name="btnExportExcel">
+                   <property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property>
+                   <property name="text"><string>Експортувати в Excel</string></property>
+                   <property name="accent" stdset="0"><bool>true</bool></property>
+                   <property name="minimumSize"><size><width>230</width><height>0</height></size></property>
+                   <property name="autoDefault"><bool>false</bool></property>
+                  </widget>
+                 </item>
+                 <item>
+                  <spacer name="exportButtonsSpacer">
+                   <property name="orientation"><enum>Qt::Orientation::Horizontal</enum></property>
+                   <property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property>
+                  </spacer>
+                 </item>
+                </layout>
+               </item>
+              </layout>
+             </widget>
+            </item>
+            <item>
+             <widget class="QFrame" name="cardPdf">
+              <property name="card" stdset="0"><bool>true</bool></property>
+              <property name="frameShape"><enum>QFrame::Shape::NoFrame</enum></property>
+              <layout class="QVBoxLayout" name="cardPdfLayout">
+               <property name="leftMargin"><number>24</number></property>
+               <property name="topMargin"><number>20</number></property>
+               <property name="rightMargin"><number>24</number></property>
+               <property name="bottomMargin"><number>20</number></property>
+               <property name="spacing"><number>12</number></property>
+               <item>
+                <widget class="QLabel" name="lblPdfTitle">
+                 <property name="role" stdset="0"><string notr="true">cardTitle</string></property>
+                 <property name="text"><string>Звіт у PDF</string></property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLabel" name="lblPdfText">
+                 <property name="role" stdset="0"><string notr="true">muted</string></property>
+                 <property name="text"><string>Красивий місячний звіт для друку чи показу: підсумки, діаграма витрат, порівняння з минулим місяцем, найбільші витрати та повний список операцій.</string></property>
+                 <property name="wordWrap"><bool>true</bool></property>
+                </widget>
+               </item>
+               <item>
+                <layout class="QHBoxLayout" name="pdfButtonsRow">
+                 <item>
+                  <widget class="QPushButton" name="btnExportPdf">
+                   <property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property>
+                   <property name="text"><string>Створити PDF-звіт</string></property>
+                   <property name="accent" stdset="0"><bool>true</bool></property>
+                   <property name="minimumSize"><size><width>230</width><height>0</height></size></property>
+                   <property name="autoDefault"><bool>false</bool></property>
+                  </widget>
+                 </item>
+                 <item>
+                  <spacer name="pdfButtonsSpacer">
+                   <property name="orientation"><enum>Qt::Orientation::Horizontal</enum></property>
+                   <property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property>
+                  </spacer>
+                 </item>
+                </layout>
+               </item>
+              </layout>
+             </widget>
+            </item>
+            <item>
+             <spacer name="settingsSpacer">
+              <property name="orientation"><enum>Qt::Orientation::Vertical</enum></property>
+              <property name="sizeHint" stdset="0"><size><width>20</width><height>10</height></size></property>
+             </spacer>
+            </item>
+           </layout>
+          </widget>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+  <widget class="QMenuBar" name="menubar">
+   <property name="geometry"><rect><x>0</x><y>0</y><width>1180</width><height>30</height></rect></property>
+   <widget class="QMenu" name="menuFile">
+    <property name="title"><string>Файл</string></property>
+    <addaction name="actionAddTransaction"/>
+    <addaction name="separator"/>
+    <addaction name="actionImportFile"/>
+    <addaction name="actionExportExcel"/>
+    <addaction name="actionExportPdf"/>
+    <addaction name="separator"/>
+    <addaction name="actionExit"/>
+   </widget>
+   <widget class="QMenu" name="menuSettings">
+    <property name="title"><string>Налаштування</string></property>
+    <addaction name="actionToggleTheme"/>
+    <addaction name="actionMonobank"/>
+   </widget>
+   <widget class="QMenu" name="menuHelp">
+    <property name="title"><string>Довідка</string></property>
+    <addaction name="actionAbout"/>
+   </widget>
+   <addaction name="menuFile"/>
+   <addaction name="menuSettings"/>
+   <addaction name="menuHelp"/>
+  </widget>
+  <action name="actionAddTransaction">
+   <property name="text"><string>Нова операція</string></property>
+   <property name="toolTip"><string>Додати дохід або витрату</string></property>
+   <property name="shortcut"><string>Ctrl+N</string></property>
+  </action>
+  <action name="actionImportFile">
+   <property name="text"><string>Імпорт з Excel / CSV…</string></property>
+   <property name="toolTip"><string>Завантажити операції з файлу Excel або CSV</string></property>
+   <property name="shortcut"><string>Ctrl+I</string></property>
+  </action>
+  <action name="actionExportExcel">
+   <property name="text"><string>Експорт в Excel</string></property>
+   <property name="toolTip"><string>Зберегти виписку у файл Excel</string></property>
+   <property name="shortcut"><string>Ctrl+E</string></property>
+  </action>
+  <action name="actionExportPdf">
+   <property name="text"><string>Звіт у PDF…</string></property>
+   <property name="toolTip"><string>Створити місячний звіт у форматі PDF</string></property>
+   <property name="shortcut"><string>Ctrl+P</string></property>
+  </action>
+  <action name="actionExit">
+   <property name="text"><string>Вийти</string></property>
+   <property name="shortcut"><string>Ctrl+Q</string></property>
+  </action>
+  <action name="actionToggleTheme">
+   <property name="text"><string>Темна тема</string></property>
+   <property name="toolTip"><string>Перемкнути світлу / темну тему</string></property>
+   <property name="shortcut"><string>Ctrl+T</string></property>
+  </action>
+  <action name="actionMonobank">
+   <property name="text"><string>Monobank API</string></property>
+   <property name="toolTip"><string>Додати API-ключ monobank</string></property>
+  </action>
+  <action name="actionAbout">
+   <property name="text"><string>Про програму</string></property>
+   <property name="shortcut"><string>F1</string></property>
+  </action>
+ </widget>
+ <customwidgets>
+  <customwidget>
+   <class>DonutChart</class>
+   <extends>QWidget</extends>
+   <header>chartwidgets.h</header>
+   <container>1</container>
+  </customwidget>
+  <customwidget>
+   <class>BarChart</class>
+   <extends>QWidget</extends>
+   <header>chartwidgets.h</header>
+   <container>1</container>
+  </customwidget>
+ </customwidgets>
+ <resources/>
+ <connections/>
+</ui>
